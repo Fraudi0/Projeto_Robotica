@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protótipo MVP - Gestão de Equipe de Robótica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar reveal">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Painel de Equipe de Robótica</h1>
+        <p class="caption">MVP local - React + Spring Boot + PostgreSQL (prototipação visual)</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="mono">ID Equipe: ROB-2026-01</span>
+      <button id="btnConfirm" class="btn btn-primary" type="button">Salvar alterações</button>
+    </div>
+  </header>
+
+  <nav class="nav reveal" aria-label="Navegação principal">
+    <a class="nav-item active" href="#">Dashboard</a>
+    <a class="nav-item" href="#">Membros</a>
+    <a class="nav-item" href="#">Torneios</a>
+    <a class="nav-item" href="#">Auditoria</a>
+    <a class="nav-item" href="#">Configurações</a>
+  </nav>
+
+  <main class="layout">
+    <section class="metrics reveal" aria-label="Métricas gerais">
+      <article class="stat-card">
+        <h2>Total de membros</h2>
+        <p class="stat-value mono">24</p>
+        <small class="caption">Ativos no semestre</small>
+      </article>
+      <article class="stat-card">
+        <h2>Torneios em 2026</h2>
+        <p class="stat-value mono">8</p>
+        <small class="caption">3 em andamento</small>
+      </article>
+      <article class="stat-card">
+        <h2>Pontuação média</h2>
+        <p class="stat-value mono">87</p>
+        <small class="caption">Escala 0-100</small>
+      </article>
+      <article class="stat-card">
+        <h2>Status dominante</h2>
+        <p class="stat-value">Em andamento</p>
+        <small class="caption">Ciclo atual da equipe</small>
+      </article>
+    </section>
+
+    <section class="panel reveal" aria-labelledby="filtros-titulo">
+      <div class="panel-head">
+        <h2 id="filtros-titulo">Filtro rápido de equipe</h2>
+        <span class="caption">Foco animado + anel sutil</span>
+      </div>
+      <form class="form-grid" novalidate>
+        <label>
+          Nome do membro
+          <input type="text" placeholder="Ex.: Ana Paula">
+        </label>
+        <label>
+          Matrícula
+          <input type="text" placeholder="Ex.: 20261001">
+        </label>
+        <label>
+          Função
+          <select>
+            <option>Todos</option>
+            <option>Mecânica</option>
+            <option>Eletrônica</option>
+            <option>Software</option>
+          </select>
+        </label>
+        <label>
+          Perfil de acesso
+          <select>
+            <option>Administrador</option>
+            <option>Membro</option>
+            <option>Visualizador</option>
+          </select>
+        </label>
+      </form>
+    </section>
+
+    <section class="teams reveal" aria-label="Cards de equipes">
+      <article class="team-card">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=200&q=80" alt="Equipe Atlas em bancada de montagem">
+        <div class="team-content">
+          <h3>Equipe Atlas</h3>
+          <p class="caption">Categoria: Seguidor de Linha</p>
+          <div class="badge-row">
+            <span class="badge badge-waiting">Aguardando</span>
+            <span class="badge badge-ongoing">Em andamento</span>
+          </div>
+          <div class="score-wrap">
+            <div class="score-head">
+              <span>Performance</span>
+              <span class="mono">74</span>
+            </div>
+            <div class="bar"><span style="--fill:74%"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <img src="https://images.unsplash.com/photo-1581093458791-9d15482442f6?auto=format&fit=crop&w=200&q=80" alt="Equipe Delta em preparação para prova">
+        <div class="team-content">
+          <h3>Equipe Delta</h3>
+          <p class="caption">Categoria: Resgate</p>
+          <div class="badge-row">
+            <span class="badge badge-champion">Campeão</span>
+            <span class="badge badge-inactive">Inativo</span>
+          </div>
+          <div class="score-wrap">
+            <div class="score-head">
+              <span>Performance</span>
+              <span class="mono">92</span>
+            </div>
+            <div class="bar"><span style="--fill:92%"></span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel reveal" aria-labelledby="tabela-titulo">
+      <div class="panel-head">
+        <h2 id="tabela-titulo">Tabela de torneios</h2>
+        <div class="loading" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="caption">Sincronizando</span>
+        </div>
+      </div>
+
+      <div class="skeleton-row" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Torneio</th>
+              <th>Categoria</th>
+              <th>Status</th>
+              <th>Pontuação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Robo Challenge Mogi</td>
+              <td>Linha</td>
+              <td><span class="badge badge-waiting">Aguardando</span></td>
+              <td class="mono">--</td>
+            </tr>
+            <tr>
+              <td>Copa Universitária Estadual</td>
+              <td>Resgate</td>
+              <td><span class="badge badge-ongoing">Em andamento</span></td>
+              <td class="mono">81</td>
+            </tr>
+            <tr>
+              <td>Torneio Arena Tech</td>
+              <td>Autônomo</td>
+              <td><span class="badge badge-eliminated">Eliminado</span></td>
+              <td class="mono">53</td>
+            </tr>
+            <tr>
+              <td>Final Nacional Acadêmica</td>
+              <td>Resgate</td>
+              <td><span class="badge badge-champion">Campeão</span></td>
+              <td class="mono">96</td>
+            </tr>
+            <tr>
+              <td>Etapa Interna Semestral</td>
+              <td>Protótipo</td>
+              <td><span class="badge badge-inactive">Inativo</span></td>
+              <td class="mono">--</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <aside id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

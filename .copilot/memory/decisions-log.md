@@ -1,0 +1,35 @@
+# Decisions Log
+
+## 2026-04-08
+- DEC-001: Memory Bank `.copilot/memory/` inicializado e tornado obrigatorio para toda nova interacao.
+  - Evidencia: `memory-bank-structure.md`, `function-map.xml`, `memory-map.md`.
+- DEC-002: Stack oficial consolidada para a primeira SPEC: React + Spring Boot + PostgreSQL.
+  - Evidencia: `.specify/memory/constitution.md`.
+- DEC-003: Sugestoes dos requisitos de operabilidade tornam-se obrigatorias na primeira SPEC.
+  - Evidencia: `docs/requisitos/01-normalizados/REQ-001-historia-operabilidade.md`.
+- DEC-004: Integracoes/relatorios/multiplas equipes entram na primeira SPEC.
+  - Evidencia: `specs/001-cadastro-membros-torneios/spec.md`.
+- DEC-005: Comportamento base do Copilot operacionalizado em `.copilot/` com inicializacao automatica do Memory Bank.
+  - Evidencia: `.copilot/workflows/plan.md` (bloco Initialization), `.copilot/memory/memory-bank-structure.md`, `.copilot/memory/function-map.xml`.
+- DEC-006: Desenvolvimento de SPECs por fluxo iniciado com decomposicao da SPEC 001 em SPECs 002 a 006.
+  - Evidencia: `specs/README.md` e diretorios `specs/002-*` ate `specs/006-*`.
+- DEC-007: Governanca de TI formalizada em registros de rastreabilidade, mudancas e conformidade.
+  - Evidencia: `docs/governanca-ti/`.
+- DEC-008: Glossario oficial do projeto adotado para reduzir ambiguidade terminologica.
+  - Evidencia: `docs/governanca-ti/glossario-projeto.md`.
+- DEC-009: Fase PLAN separada em pasta dedicada `plans/`, mantendo vinculo formal com SPECs e TASKs.
+  - Evidencia: `plans/README.md` e `plans/traceability-plans.md`.
+- DEC-010: Pasta `specs/` passa a conter somente `spec.md` por modulo.
+  - Evidencia: `specs/README.md` e estrutura atual de `specs/`.
+- DEC-011: Fase TASK separada em pasta dedicada `tasks/` com rastreabilidade formal.
+  - Evidencia: `tasks/README.md` e atualizacao de links em `plans/traceability-plans.md`.
+- DEC-012: DP-005 resolvido com politica final de acesso por perfil para o MVP.
+  - Evidencia: `docs/governanca-ti/registro-decisoes-pendencias.md`.
+- DEC-013: DP-006 resolvido com integracao externa simplificada via adaptador local no MVP.
+  - Evidencia: `docs/governanca-ti/registro-decisoes-pendencias.md` e `tasks/006-tasks-integracao-e-operacao.md`.
+- DEC-014: DP-007 resolvido com cache de leitura em memoria no backend, TTL curto e invalidacao em escrita.
+  - Evidencia: `docs/governanca-ti/registro-decisoes-pendencias.md` e `tasks/006-tasks-integracao-e-operacao.md`.
+- DEC-015: Prototipo visual MVP adotado como artefato de validacao de UX antes da implementacao final.
+  - Evidencia: `prototipo/README.md`, `prototipo/index.html`, `prototipo/styles.css`, `prototipo/script.js`.
+- DEC-016: Implementacao do frontend sera guiada por checklist rastreavel, mantendo gate de governanca antes do codigo final.
+  - Evidencia: `prototipo/checklist-implementacao-frontend.md`.

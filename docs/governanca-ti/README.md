@@ -1,0 +1,18 @@
+# Governanca de TI
+
+## Objetivo
+Concentrar registros formais de governanca, rastreabilidade e compliance do ciclo Spec Kit.
+
+## Artefatos
+- `registro-rastreabilidade.md`
+- `registro-decisoes-pendencias.md`
+- `controle-mudancas.md`
+- `matriz-conformidade.md`
+- `glossario-projeto.md`
+
+## Regra
+Toda evolucao de SPEC/PLAN/TASKS deve refletir nestes registros.
+
+## Padrao adicional
+- A fase PLAN deve ser centralizada em `plans/` com vinculo explicito para a SPEC e TASK correspondente.
+- A fase TASK deve ser centralizada em `tasks/` com vinculo explicito para a SPEC e PLAN correspondente.

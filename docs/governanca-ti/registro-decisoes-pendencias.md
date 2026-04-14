@@ -1,0 +1,25 @@
+# Registro de Decisoes e Pendencias
+
+## Decisoes vigentes
+- D001: Stack oficial da fase atual: React + Spring Boot + PostgreSQL.
+- D002: Sugestoes de operabilidade tornam-se obrigatorias na primeira onda de entrega.
+- D003: Integracoes, relatorios e base para multiplas equipes entram na primeira SPEC.
+- D004: Nenhuma implementacao fora da TASK canonica da SPEC ativa em `tasks/`.
+- D005: Politica de acesso por perfil definida.
+	- Administrador: acesso total de visualizacao e edicao.
+	- Membro: edita apenas as proprias informacoes.
+	- Visualizador: somente visualizacao das tabelas de torneio.
+- D006: Integracao externa simplificada para MVP local definida como adaptador local (sem dependencia externa real).
+	- Contrato de integracao mantido estavel para futura troca por endpoint operacional.
+- D007: Cache para MVP local definido como cache de leitura em memoria no backend (TTL curto + invalidacao em escrita), sem modo offline transacional.
+
+## Pendencias abertas
+- Nenhuma pendencia critica aberta para inicio de prototipacao funcional.
+
+## Pendencias de evolucao (nao bloqueantes)
+- E001: Revisar TTL de cache apos medicao de carga em ambiente de homologacao.
+- E002: Planejar migracao do adaptador local para integracao externa operacional em fase posterior.
+
+## Regra de tratamento
+- Pendencia nao resolvida nao pode virar implementacao de escopo sensivel.
+- Cada pendencia deve ter origem, impacto por camada e decisor responsavel.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<functionMap>
+  <module name="memory-bank-initialization">
+    <function name="createMemoryBankDirectory">
+      <description>Garante existencia de .copilot/memory e subestrutura minima.</description>
+      <input>workspaceRoot</input>
+      <output>directoriesCreated</output>
+    </function>
+    <function name="scaffoldMemoryBankStructure">
+      <description>Cria arquivos base do Memory Bank e seus templates operacionais.</description>
+      <input>workspaceRoot</input>
+      <output>filesScaffolded</output>
+    </function>
+    <function name="populateMemoryBankFiles">
+      <description>Preenche arquivos core com estado atual do projeto e regras vigentes.</description>
+      <input>projectContext</input>
+      <output>memoryFilesPopulated</output>
+    </function>
+    <function name="initializeMemoryMap">
+      <description>Inicializa mapa de memoria com links para constituicao, requisitos e SPEC ativa.</description>
+      <input>artifactsIndex</input>
+      <output>memoryMapInitialized</output>
+    </function>
+  </module>
+
+  <module name="runtime-maintenance">
+    <function name="updateDecisionLog">
+      <description>Registra decisoes, pendencias e evidencias.</description>
+      <input>decisionRecord</input>
+      <output>decisionLogged</output>
+    </function>
+    <function name="appendTaskLog">
+      <description>Atualiza o log de tarefas com progresso e resultado.</description>
+      <input>taskEvent</input>
+      <output>taskLogged</output>
+    </function>
+  </module>
+</functionMap>
