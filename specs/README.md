@@ -2,7 +2,7 @@
 
 ## Metadados de Versão
 - Versão do Sistema: 1.1
-- Autores: Bruno Fraudio e Paola Santos
+- Autores: Bruno Fraudio e Paola Dos Santos
 - Data de atualização: 14/04/2026
 
 
