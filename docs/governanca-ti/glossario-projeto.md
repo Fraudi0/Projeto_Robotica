@@ -1,4 +1,10 @@
-# Glossario do Projeto
+﻿# Glossario do Projeto
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Padronizar linguagem e reduzir ambiguidade entre negocio, produto e tecnologia.
@@ -48,3 +54,4 @@ Padronizar linguagem e reduzir ambiguidade entre negocio, produto e tecnologia.
 
 ## Regra de uso
 Sempre preferir os termos deste glossario em SPECs, PLANs, TASKs e registros de governanca.
+

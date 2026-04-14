@@ -1,4 +1,10 @@
-# Integracao e Operacao - Etapa 5 (SPEC 006)
+﻿# Integracao e Operacao - Etapa 5 (SPEC 006)
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Consolidar artefatos para fechamento operacional do MVP com integracao simplificada e base de evolucao.
@@ -21,3 +27,4 @@ Consolidar artefatos para fechamento operacional do MVP com integracao simplific
 - Cache de leitura em memoria no backend (TTL curto + invalidacao em escrita).
 - Sem operacao offline transacional nesta fase.
 - Execucao do MVP restrita a stack local (frontend, backend e banco locais).
+

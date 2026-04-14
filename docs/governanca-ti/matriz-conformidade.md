@@ -1,4 +1,10 @@
-# Matriz de Conformidade
+﻿# Matriz de Conformidade
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Criticos obrigatorios
 - C001: Fonte de verdade pela ordem definida na constituicao.
@@ -16,7 +22,7 @@
 ## Estado atual
 - C001: Conforme.
 - C002: Conforme (sem implementacao iniciada).
-- C003: Em preparacao (SPEC 002).
+- C003: Conforme (artefatos OpenAPI/DTO e dicionario de dados publicados em `docs/contratos-dados/`).
 - C004: Definido em governanca.
 - C005: Definido em governanca.
 - C006: Definido em governanca.
@@ -25,3 +31,4 @@
 - C009: Conforme com `glossario-projeto.md`.
 - C010: Conforme com PLANs canônicos em `plans/`.
 - C011: Conforme (DP-005, DP-006 e DP-007 resolvidos em governanca).
+

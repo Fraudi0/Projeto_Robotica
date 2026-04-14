@@ -1,4 +1,10 @@
-# Projeto Robotica - Plataforma de Gestao de Membros e Torneios
+﻿# Projeto Robotica - Plataforma de Gestao de Membros e Torneios
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Status atual
 
@@ -154,3 +160,4 @@ O escopo consolidado do MVP foi quebrado em 6 modulos de especificacao:
 ---
 
 Se quiser, na proxima etapa eu tambem preparo um **README executivo curto** (1 pagina) e um **README tecnico operacional** (detalhado) para publicos diferentes.
+

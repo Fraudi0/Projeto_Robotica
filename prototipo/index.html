@@ -7,185 +7,228 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar reveal">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <div>
-        <h1>Painel de Equipe de Robótica</h1>
-        <p class="caption">MVP local - React + Spring Boot + PostgreSQL (prototipação visual)</p>
-      </div>
-    </div>
-    <div class="topbar-meta">
-      <span class="mono">ID Equipe: ROB-2026-01</span>
-      <button id="btnConfirm" class="btn btn-primary" type="button">Salvar alterações</button>
-    </div>
-  </header>
-
-  <nav class="nav reveal" aria-label="Navegação principal">
-    <a class="nav-item active" href="#">Dashboard</a>
-    <a class="nav-item" href="#">Membros</a>
-    <a class="nav-item" href="#">Torneios</a>
-    <a class="nav-item" href="#">Auditoria</a>
-    <a class="nav-item" href="#">Configurações</a>
-  </nav>
-
-  <main class="layout">
-    <section class="metrics reveal" aria-label="Métricas gerais">
-      <article class="stat-card">
-        <h2>Total de membros</h2>
-        <p class="stat-value mono">24</p>
-        <small class="caption">Ativos no semestre</small>
-      </article>
-      <article class="stat-card">
-        <h2>Torneios em 2026</h2>
-        <p class="stat-value mono">8</p>
-        <small class="caption">3 em andamento</small>
-      </article>
-      <article class="stat-card">
-        <h2>Pontuação média</h2>
-        <p class="stat-value mono">87</p>
-        <small class="caption">Escala 0-100</small>
-      </article>
-      <article class="stat-card">
-        <h2>Status dominante</h2>
-        <p class="stat-value">Em andamento</p>
-        <small class="caption">Ciclo atual da equipe</small>
-      </article>
-    </section>
-
-    <section class="panel reveal" aria-labelledby="filtros-titulo">
-      <div class="panel-head">
-        <h2 id="filtros-titulo">Filtro rápido de equipe</h2>
-        <span class="caption">Foco animado + anel sutil</span>
-      </div>
-      <form class="form-grid" novalidate>
+  <section id="authGate" class="auth-gate">
+    <article class="auth-card reveal">
+      <h1>Acesso ao MVP Local</h1>
+      <p class="caption">Stack local: frontend + backend + banco em ambiente local.</p>
+      <form id="loginForm" class="form-grid" novalidate>
         <label>
-          Nome do membro
-          <input type="text" placeholder="Ex.: Ana Paula">
+          E-mail
+          <input id="emailInput" type="email" required placeholder="admin@robotica.local">
         </label>
         <label>
-          Matrícula
-          <input type="text" placeholder="Ex.: 20261001">
+          Senha
+          <input id="passwordInput" type="password" required minlength="8" placeholder="12345678">
         </label>
-        <label>
-          Função
-          <select>
-            <option>Todos</option>
-            <option>Mecânica</option>
-            <option>Eletrônica</option>
-            <option>Software</option>
-          </select>
-        </label>
-        <label>
-          Perfil de acesso
-          <select>
-            <option>Administrador</option>
-            <option>Membro</option>
-            <option>Visualizador</option>
-          </select>
-        </label>
+        <button class="btn btn-primary" type="submit">Entrar</button>
       </form>
-    </section>
+      <p class="caption">Perfis de teste: admin@robotica.local, membro@robotica.local, viewer@robotica.local (senha: 12345678)</p>
+    </article>
+  </section>
 
-    <section class="teams reveal" aria-label="Cards de equipes">
-      <article class="team-card">
-        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=200&q=80" alt="Equipe Atlas em bancada de montagem">
-        <div class="team-content">
-          <h3>Equipe Atlas</h3>
-          <p class="caption">Categoria: Seguidor de Linha</p>
-          <div class="badge-row">
-            <span class="badge badge-waiting">Aguardando</span>
-            <span class="badge badge-ongoing">Em andamento</span>
-          </div>
-          <div class="score-wrap">
-            <div class="score-head">
-              <span>Performance</span>
-              <span class="mono">74</span>
-            </div>
-            <div class="bar"><span style="--fill:74%"></span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="team-card">
-        <img src="https://images.unsplash.com/photo-1581093458791-9d15482442f6?auto=format&fit=crop&w=200&q=80" alt="Equipe Delta em preparação para prova">
-        <div class="team-content">
-          <h3>Equipe Delta</h3>
-          <p class="caption">Categoria: Resgate</p>
-          <div class="badge-row">
-            <span class="badge badge-champion">Campeão</span>
-            <span class="badge badge-inactive">Inativo</span>
-          </div>
-          <div class="score-wrap">
-            <div class="score-head">
-              <span>Performance</span>
-              <span class="mono">92</span>
-            </div>
-            <div class="bar"><span style="--fill:92%"></span></div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="panel reveal" aria-labelledby="tabela-titulo">
-      <div class="panel-head">
-        <h2 id="tabela-titulo">Tabela de torneios</h2>
-        <div class="loading" aria-live="polite">
-          <span class="spinner" aria-hidden="true"></span>
-          <span class="caption">Sincronizando</span>
+  <div id="appShell" class="is-hidden">
+    <header class="topbar reveal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Painel de Equipe de Robótica</h1>
+          <p class="caption">MVP local - protótipo com mock de contrato OpenAPI</p>
         </div>
       </div>
-
-      <div class="skeleton-row" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+      <div class="topbar-meta">
+        <span id="sessionMeta" class="mono">Perfil: --</span>
+        <button id="btnLogout" class="btn" type="button">Sair</button>
       </div>
+    </header>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Torneio</th>
-              <th>Categoria</th>
-              <th>Status</th>
-              <th>Pontuação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Robo Challenge Mogi</td>
-              <td>Linha</td>
-              <td><span class="badge badge-waiting">Aguardando</span></td>
-              <td class="mono">--</td>
-            </tr>
-            <tr>
-              <td>Copa Universitária Estadual</td>
-              <td>Resgate</td>
-              <td><span class="badge badge-ongoing">Em andamento</span></td>
-              <td class="mono">81</td>
-            </tr>
-            <tr>
-              <td>Torneio Arena Tech</td>
-              <td>Autônomo</td>
-              <td><span class="badge badge-eliminated">Eliminado</span></td>
-              <td class="mono">53</td>
-            </tr>
-            <tr>
-              <td>Final Nacional Acadêmica</td>
-              <td>Resgate</td>
-              <td><span class="badge badge-champion">Campeão</span></td>
-              <td class="mono">96</td>
-            </tr>
-            <tr>
-              <td>Etapa Interna Semestral</td>
-              <td>Protótipo</td>
-              <td><span class="badge badge-inactive">Inativo</span></td>
-              <td class="mono">--</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+    <nav class="nav reveal" aria-label="Navegação principal">
+      <button class="nav-item active" type="button" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" type="button" data-view="members">Membros</button>
+      <button class="nav-item" type="button" data-view="tournaments">Torneios</button>
+    </nav>
+
+    <main class="layout">
+      <section id="view-dashboard" class="view-block reveal" aria-label="Métricas gerais">
+        <section class="metrics">
+          <article class="stat-card">
+            <h2>Total de membros</h2>
+            <p id="metricMembers" class="stat-value mono">0</p>
+            <small class="caption">Ativos no ciclo local</small>
+          </article>
+          <article class="stat-card">
+            <h2>Torneios ativos</h2>
+            <p id="metricTournaments" class="stat-value mono">0</p>
+            <small class="caption">Dados simulados pelo contrato</small>
+          </article>
+          <article class="stat-card">
+            <h2>Perfil conectado</h2>
+            <p id="metricProfile" class="stat-value">--</p>
+            <small class="caption">Política de acesso aplicada</small>
+          </article>
+        </section>
+      </section>
+
+      <section id="view-members" class="view-block is-hidden panel" aria-labelledby="members-title">
+        <div class="panel-head">
+          <h2 id="members-title">Gestão de membros</h2>
+          <span id="membersRoleHint" class="caption"></span>
+        </div>
+
+        <form id="membersFilterForm" class="form-grid" novalidate>
+          <label>
+            Nome
+            <input type="text" id="filterName" placeholder="Buscar por nome">
+          </label>
+          <label>
+            Matrícula
+            <input type="text" id="filterRegistration" placeholder="Ex.: 20261001">
+          </label>
+          <label>
+            Função
+            <input type="text" id="filterRole" placeholder="Software">
+          </label>
+          <label>
+            Curso
+            <input type="text" id="filterCourse" placeholder="Engenharia">
+          </label>
+          <label>
+            Status
+            <select id="filterStatus">
+              <option value="">Todos</option>
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="INACTIVE">INACTIVE</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Filtrar</button>
+        </form>
+
+        <form id="memberCreateForm" class="form-grid" novalidate>
+          <label>
+            Nome completo
+            <input type="text" id="newMemberName" required>
+          </label>
+          <label>
+            Matrícula
+            <input type="text" id="newMemberRegistration" required>
+          </label>
+          <label>
+            E-mail
+            <input type="email" id="newMemberEmail" required>
+          </label>
+          <label>
+            Função
+            <input type="text" id="newMemberRole" required>
+          </label>
+          <label>
+            Curso
+            <input type="text" id="newMemberCourse" required>
+          </label>
+          <button id="btnCreateMember" class="btn btn-primary" type="submit">Cadastrar membro</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>Função</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-tournaments" class="view-block is-hidden panel" aria-labelledby="tournaments-title">
+        <div class="panel-head">
+          <h2 id="tournaments-title">Torneios e participação</h2>
+          <span class="caption">Leitura permitida para os 3 perfis</span>
+        </div>
+
+        <section id="participationAdminBlock" class="panel-sub">
+          <h3>Vincular membro ao torneio (ADMIN)</h3>
+          <form id="participationForm" class="form-grid" novalidate>
+            <label>
+              Torneio
+              <select id="participationTournamentId" required></select>
+            </label>
+            <label>
+              Membro
+              <select id="participationMemberId" required></select>
+            </label>
+            <label>
+              Função no evento
+              <input id="participationRole" type="text" required placeholder="Capitão, Piloto, Programador...">
+            </label>
+            <button class="btn btn-primary" type="submit">Vincular</button>
+          </form>
+        </section>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Torneio</th>
+                <th>Categoria</th>
+                <th>Status</th>
+                <th>Data</th>
+                <th>Participantes</th>
+              </tr>
+            </thead>
+            <tbody id="tournamentsTableBody"></tbody>
+          </table>
+        </div>
+
+        <section class="panel-sub">
+          <h3>Consulta cruzada: membros por torneio</h3>
+          <form id="queryByTournamentForm" class="mini-grid" novalidate>
+            <label>
+              Torneio
+              <select id="queryTournamentId" required></select>
+            </label>
+            <button class="btn" type="submit">Consultar</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Membro</th>
+                  <th>Função no evento</th>
+                </tr>
+              </thead>
+              <tbody id="participantsByTournamentBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-sub">
+          <h3>Consulta cruzada: torneios por membro</h3>
+          <form id="queryByMemberForm" class="mini-grid" novalidate>
+            <label>
+              Membro
+              <select id="queryMemberId" required></select>
+            </label>
+            <button class="btn" type="submit">Consultar</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Torneio</th>
+                  <th>Categoria</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody id="tournamentsByMemberBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
 
   <aside id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></aside>
 

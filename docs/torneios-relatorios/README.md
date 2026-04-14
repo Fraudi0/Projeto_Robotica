@@ -1,4 +1,10 @@
-# Torneios e Relatorios - Etapa 4 (SPEC 005)
+﻿# Torneios e Relatorios - Etapa 4 (SPEC 005)
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Consolidar regras de implementacao para torneios, participacao, consultas cruzadas, auditoria e relatorios iniciais.
@@ -22,3 +28,4 @@ Consolidar regras de implementacao para torneios, participacao, consultas cruzad
 - Consultas cruzadas com filtros e paginacao basica.
 - Eventos relevantes auditados com correlation-id.
 - Relatorios minimos acessiveis por perfil permitido.
+

@@ -1,4 +1,10 @@
-# Controle de Mudancas
+﻿# Controle de Mudancas
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## 2026-04-08
 - CR-001: Estruturacao de requisitos em `docs/requisitos/`.
@@ -27,3 +33,4 @@
 
 ## Politica
 - Toda mudanca deve informar: motivacao, impacto por camada, referencia de requisito/task e evidencia.
+

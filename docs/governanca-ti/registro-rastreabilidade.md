@@ -1,4 +1,10 @@
-# Registro de Rastreabilidade
+﻿# Registro de Rastreabilidade
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Cadeia oficial
 Requisito -> SPEC -> PLAN -> TASK -> Codigo
@@ -40,3 +46,4 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - `docs/gestao-membros/*`
 - `docs/torneios-relatorios/*`
 - `docs/integracao-operacao/*`
+

@@ -95,6 +95,28 @@ p, label, td, th, input, select, button {
   gap: var(--space-16);
 }
 
+.auth-gate {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-24);
+}
+
+.auth-card {
+  width: min(560px, 100%);
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid #dce8ff;
+  padding: var(--space-24);
+  display: grid;
+  gap: var(--space-16);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
 .btn {
   min-height: 44px;
   min-width: 44px;
@@ -136,8 +158,10 @@ select:focus-visible {
   padding: 0 var(--space-16);
   border-radius: var(--radius-btn);
   color: var(--core-navy-700);
-  text-decoration: none;
+  border: 1px solid transparent;
+  background: transparent;
   transition: all 200ms ease;
+  cursor: pointer;
 }
 
 .nav-item.active {
@@ -150,6 +174,47 @@ select:focus-visible {
   padding: 0 var(--space-24) var(--space-32);
   display: grid;
   gap: var(--space-20);
+}
+
+.view-block {
+  display: block;
+}
+
+.panel-sub {
+  margin-top: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px dashed #d7e3f8;
+  display: grid;
+  gap: var(--space-12);
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: var(--space-12);
+  align-items: end;
+}
+
+.action-row {
+  display: inline-flex;
+  gap: var(--space-8);
+}
+
+.btn.btn-ghost {
+  border: 1px solid #bfd2f5;
+  background: #f5f9ff;
+  color: #1f3d69;
+}
+
+.btn.btn-danger {
+  border: 1px solid #efb4b4;
+  background: #fff1f1;
+  color: #a33333;
+}
+
+.nav-item[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .metrics {
@@ -434,6 +499,10 @@ tbody tr:hover {
   .team-card img {
     width: 72px;
     height: 72px;
+  }
+
+  .mini-grid {
+    grid-template-columns: 1fr;
   }
 }
 

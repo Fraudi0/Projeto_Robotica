@@ -1,4 +1,10 @@
-# Catalogo de TASKs
+﻿# Catalogo de TASKs
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Centralizar a fase TASK em pasta dedicada, separada de `specs/`.
@@ -13,3 +19,4 @@ Centralizar a fase TASK em pasta dedicada, separada de `specs/`.
 
 ## Regra de precedencia
 - Em caso de divergencia, prevalece a constituicao e a SPEC correspondente.
+

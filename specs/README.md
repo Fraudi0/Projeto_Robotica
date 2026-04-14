@@ -1,4 +1,10 @@
-# Catalogo de SPECs
+﻿# Catalogo de SPECs
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## SPEC ativa mestra
 - `001-cadastro-membros-torneios/`
@@ -23,3 +29,4 @@
 
 ## Estrutura final de SPEC
 - Cada modulo em `specs/` deve conter somente `spec.md`.
+

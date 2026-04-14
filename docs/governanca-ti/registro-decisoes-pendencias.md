@@ -1,4 +1,10 @@
-# Registro de Decisoes e Pendencias
+﻿# Registro de Decisoes e Pendencias
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Decisoes vigentes
 - D001: Stack oficial da fase atual: React + Spring Boot + PostgreSQL.
@@ -26,3 +32,4 @@
 ## Regra de tratamento
 - Pendencia nao resolvida nao pode virar implementacao de escopo sensivel.
 - Cada pendencia deve ter origem, impacto por camada e decisor responsavel.
+

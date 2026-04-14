@@ -1,4 +1,10 @@
-# Catalogo de PLANs
+﻿# Catalogo de PLANs
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Centralizar a fase PLAN em pasta dedicada, separada das SPECs, mantendo rastreabilidade formal.
@@ -16,3 +22,4 @@ Centralizar a fase PLAN em pasta dedicada, separada das SPECs, mantendo rastreab
 
 ## Observacao
 Os arquivos `plan.md` dentro de `specs/` permanecem como historico da fase de estruturacao inicial.
+

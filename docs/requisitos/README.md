@@ -1,4 +1,10 @@
-# Fluxo de Requisitos (Spec Kit)
+﻿# Fluxo de Requisitos (Spec Kit)
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Estrutura
 - `00-originais/`: documentos de entrada sem alteracao.
@@ -27,3 +33,4 @@
 - `../../specs/README.md`
 - `../governanca-ti/registro-rastreabilidade.md`
 - `../governanca-ti/matriz-conformidade.md`
+

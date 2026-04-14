@@ -1,4 +1,10 @@
-# Protótipo MVP (HTML, CSS, JavaScript)
+﻿# Protótipo MVP (HTML, CSS, JavaScript)
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Validar linguagem visual, interações e fluxo principal antes da implementação final em React.
@@ -26,3 +32,4 @@ Validar linguagem visual, interações e fluxo principal antes da implementaçã
 
 ## Como executar
 Abra `index.html` no navegador.
+

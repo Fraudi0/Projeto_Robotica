@@ -1,4 +1,10 @@
-# Seguranca e Observabilidade - Etapa 2 (SPEC 003)
+﻿# Seguranca e Observabilidade - Etapa 2 (SPEC 003)
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Consolidar diretrizes de implementacao para autenticacao, autorizacao por perfil e observabilidade.
@@ -18,3 +24,4 @@ Consolidar diretrizes de implementacao para autenticacao, autorizacao por perfil
 ## Regra obrigatoria
 - Padrao de erro em API: `code`, `message`, `details`.
 - Correlation-id deve ser propagado de ponta a ponta quando aplicavel.
+

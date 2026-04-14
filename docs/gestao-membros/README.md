@@ -1,4 +1,10 @@
-# Gestao de Membros - Etapa 3 (SPEC 004)
+﻿# Gestao de Membros - Etapa 3 (SPEC 004)
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Objetivo
 Consolidar regras funcionais e tecnicas para implementar o ciclo completo de gestao de membros.
@@ -20,3 +26,4 @@ Consolidar regras funcionais e tecnicas para implementar o ciclo completo de ges
 - Filtros combinados funcionando conforme contrato.
 - Atualizacao respeitando perfil de acesso.
 - Inativacao e reativacao preservando historico.
+

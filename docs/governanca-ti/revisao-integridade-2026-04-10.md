@@ -1,4 +1,10 @@
-# Revisao de Integridade - 2026-04-10
+﻿# Revisao de Integridade - 2026-04-10
+
+## Metadados de Versão
+- Versão do Sistema: 1.1
+- Autores: Bruno Fraudio e Paola Santos
+- Data de atualização: 14/04/2026
+
 
 ## Escopo da revisao
 - Verificacao de alinhamento das SPECs com o projeto.
@@ -22,3 +28,4 @@
 
 ## Conclusao operacional
 - Projeto apto para iniciar execucao da fase tecnica por task e prototipacao funcional, respeitando os gates de governanca.
+
