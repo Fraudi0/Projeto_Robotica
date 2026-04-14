@@ -21,6 +21,8 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - Fase: especificacao e planejamento.
 - Implementacao: nao iniciada.
 - Prototipo visual: criado como artefato de suporte pre-implementacao em `prototipo/`.
+- Etapas documentais 1-5: concluidas e registradas em `docs/`.
+- Operacao MVP: restrita a stack local.
 
 ## Evidencias
 - `.specify/memory/constitution.md`
@@ -33,3 +35,8 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - `plans/*`
 - `docs/governanca-ti/glossario-projeto.md`
 - `prototipo/*`
+- `docs/contratos-dados/*`
+- `docs/seguranca-observabilidade/*`
+- `docs/gestao-membros/*`
+- `docs/torneios-relatorios/*`
+- `docs/integracao-operacao/*`

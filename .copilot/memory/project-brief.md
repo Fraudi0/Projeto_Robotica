@@ -16,3 +16,8 @@ SPEC 001: cadastro de membros, torneios, participacao, autenticacao, perfis, aud
 
 ## Objetivo principal
 Reduzir falhas em producao por meio de governanca estrita, contratos claros e execucao orientada por tasks.
+
+## Estado atual (2026-04-14)
+- Fase MVP: documentacao e prototipo visual concluidos.
+- Implementacao de produto (React/Spring Boot/PostgreSQL) ainda nao iniciada.
+- Repositorio publicado em GitHub com estrutura completa de governanca, specs, plans e tasks.

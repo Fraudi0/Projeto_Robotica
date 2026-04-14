@@ -13,6 +13,17 @@ Este repositorio esta em fase de **MVP**, com foco em:
 
 No momento, a implementacao de codigo de produto (frontend/backend/banco definitivo) ainda **nao foi iniciada**.
 
+## Diretriz operacional atual
+
+**Nesta fase, o projeto deve rodar exclusivamente em stack local.**
+
+- Frontend local (ambiente de desenvolvimento).
+- Backend local (ambiente de desenvolvimento).
+- PostgreSQL local (instancia local para MVP).
+- Integracoes externas reais desativadas (uso de adaptador local no MVP).
+
+Essa diretriz vale ate nova decisao formal de governanca para abertura de ambientes externos.
+
 ## Objetivo do projeto
 
 Criar uma solucao para centralizar a operacao da equipe de robotica, cobrindo:

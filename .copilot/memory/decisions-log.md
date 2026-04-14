@@ -33,3 +33,7 @@
   - Evidencia: `prototipo/README.md`, `prototipo/index.html`, `prototipo/styles.css`, `prototipo/script.js`.
 - DEC-016: Implementacao do frontend sera guiada por checklist rastreavel, mantendo gate de governanca antes do codigo final.
   - Evidencia: `prototipo/checklist-implementacao-frontend.md`.
+- DEC-017: README raiz consolidado com status MVP, metodologia Spec Kit e marco atual do desenvolvimento.
+  - Evidencia: `README.md`.
+- DEC-018: Repositorio sincronizado e publicado no remoto GitHub com branch principal `main`.
+  - Evidencia: historico git local com `origin/main` atualizado.

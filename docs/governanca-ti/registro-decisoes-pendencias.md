@@ -12,6 +12,9 @@
 - D006: Integracao externa simplificada para MVP local definida como adaptador local (sem dependencia externa real).
 	- Contrato de integracao mantido estavel para futura troca por endpoint operacional.
 - D007: Cache para MVP local definido como cache de leitura em memoria no backend (TTL curto + invalidacao em escrita), sem modo offline transacional.
+- D008: Execucao do projeto restrita a stack local durante a fase MVP.
+	- Frontend, backend e PostgreSQL devem operar localmente ate liberacao formal.
+	- Ambientes externos e integracoes reais permanecem fora desta fase.
 
 ## Pendencias abertas
 - Nenhuma pendencia critica aberta para inicio de prototipacao funcional.

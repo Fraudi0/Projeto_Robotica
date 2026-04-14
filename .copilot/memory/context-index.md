@@ -1,5 +1,8 @@
 # Context Index
 
+## Visao geral
+- `README.md`
+
 ## Governanca
 - `.specify/memory/constitution.md`
 - `.copilot/core/rules.md`

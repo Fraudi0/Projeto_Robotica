@@ -30,3 +30,9 @@
 - TASK-REV-015: Prototipo visual MVP implementado em HTML/CSS/JS com guia visual definido pelo solicitante.
 - TASK-REV-016: Rastreabilidade e governanca do prototipo registradas em documentos oficiais.
 - TASK-REV-017: Prototipo convertido em checklist de implementacao frontend, sem gerar codigo final.
+
+## 2026-04-14
+- TASK-REV-018: README raiz criado com detalhamento completo do projeto e posicionamento explicito de fase MVP.
+- TASK-REV-019: Repositorio inicializado/sincronizado e publicado no GitHub em `main`.
+- TASK-REV-020: Revisao integral do Memory Bank executada para consistencia com governanca e estado real do repositorio.
+- TASK-REV-021: Ajuste de consistencia temporal registrado: itens de bloqueio citados em TASK-REV-003 foram encerrados no mesmo ciclo por TASK-REV-011, TASK-REV-012 e TASK-REV-013.

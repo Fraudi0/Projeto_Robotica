@@ -16,6 +16,7 @@
 9. `plans/README.md`
 10. `plans/traceability-plans.md`
 11. `tasks/README.md`
+12. `README.md`
 
 ## Fontes de requisitos
 - `docs/requisitos/01-normalizados/REQ-001-historia-operabilidade.md`

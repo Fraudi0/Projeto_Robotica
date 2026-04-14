@@ -1,0 +1,674 @@
+openapi: 3.0.3
+info:
+  title: Projeto Robotica API
+  version: 0.1.0-mvp
+  description: Contrato inicial de autenticacao, membros, torneios e participacao para fase MVP.
+servers:
+  - url: https://api.robotica.local
+
+tags:
+  - name: Auth
+  - name: Members
+  - name: Tournaments
+  - name: Participation
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Autenticar usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login efetuado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Credenciais invalidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /auth/password-recovery/request:
+    post:
+      tags: [Auth]
+      summary: Solicitar recuperacao de senha
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordRecoveryRequest'
+      responses:
+        '202':
+          description: Solicitacao recebida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAck'
+        '400':
+          description: Payload invalido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /auth/password-recovery/reset:
+    post:
+      tags: [Auth]
+      summary: Redefinir senha
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequest'
+      responses:
+        '200':
+          description: Senha redefinida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAck'
+        '400':
+          description: Token invalido ou expirado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /members:
+    get:
+      tags: [Members]
+      summary: Listar membros com filtros
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: name
+          schema:
+            type: string
+        - in: query
+          name: registration
+          schema:
+            type: string
+        - in: query
+          name: roleInTeam
+          schema:
+            type: string
+        - in: query
+          name: course
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [ACTIVE, INACTIVE]
+      responses:
+        '200':
+          description: Lista de membros
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberListResponse'
+        '403':
+          description: Sem permissao
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [Members]
+      summary: Cadastrar membro
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMemberRequest'
+      responses:
+        '201':
+          description: Membro criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberResponse'
+        '400':
+          description: Validacao falhou
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Matricula ja existente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /members/{memberId}:
+    get:
+      tags: [Members]
+      summary: Consultar membro por id
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/memberId'
+      responses:
+        '200':
+          description: Membro encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberResponse'
+        '404':
+          description: Membro nao encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [Members]
+      summary: Atualizar membro
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/memberId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMemberRequest'
+      responses:
+        '200':
+          description: Membro atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberResponse'
+        '403':
+          description: Sem permissao
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Membro nao encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    delete:
+      tags: [Members]
+      summary: Inativar membro
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/memberId'
+      responses:
+        '200':
+          description: Membro inativado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAck'
+        '404':
+          description: Membro nao encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /members/{memberId}/reactivate:
+    post:
+      tags: [Members]
+      summary: Reativar membro inativo
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/memberId'
+      responses:
+        '200':
+          description: Membro reativado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAck'
+        '404':
+          description: Membro nao encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /tournaments:
+    get:
+      tags: [Tournaments]
+      summary: Listar torneios
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de torneios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentListResponse'
+    post:
+      tags: [Tournaments]
+      summary: Cadastrar torneio
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTournamentRequest'
+      responses:
+        '201':
+          description: Torneio criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentResponse'
+        '400':
+          description: Payload invalido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /tournaments/{tournamentId}:
+    get:
+      tags: [Tournaments]
+      summary: Consultar torneio por id
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/tournamentId'
+      responses:
+        '200':
+          description: Torneio encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentResponse'
+        '404':
+          description: Torneio nao encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [Tournaments]
+      summary: Atualizar torneio
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/tournamentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTournamentRequest'
+      responses:
+        '200':
+          description: Torneio atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentResponse'
+    delete:
+      tags: [Tournaments]
+      summary: Inativar torneio
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/tournamentId'
+      responses:
+        '200':
+          description: Torneio inativado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAck'
+
+  /tournaments/{tournamentId}/participants:
+    post:
+      tags: [Participation]
+      summary: Vincular membro ao torneio
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/tournamentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateParticipationRequest'
+      responses:
+        '201':
+          description: Participacao criada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationResponse'
+        '409':
+          description: Participacao duplicada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    get:
+      tags: [Participation]
+      summary: Listar membros por torneio
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/tournamentId'
+      responses:
+        '200':
+          description: Participantes do torneio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationListResponse'
+
+  /members/{memberId}/tournaments:
+    get:
+      tags: [Participation]
+      summary: Listar torneios por membro
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/memberId'
+      responses:
+        '200':
+          description: Torneios vinculados ao membro
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentListResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    memberId:
+      in: path
+      name: memberId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    tournamentId:
+      in: path
+      name: tournamentId
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    ApiError:
+      type: object
+      required: [code, message, details]
+      properties:
+        code:
+          type: string
+          example: MEMBER_NOT_FOUND
+        message:
+          type: string
+          example: Membro nao encontrado.
+        details:
+          type: array
+          items:
+            type: string
+          example: [memberId=2d5d2e31-9f6d-49d7-a2e2-3ea9ff0f8f83]
+
+    OperationAck:
+      type: object
+      required: [status, message]
+      properties:
+        status:
+          type: string
+          example: OK
+        message:
+          type: string
+          example: Operacao concluida com sucesso.
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+
+    LoginResponse:
+      type: object
+      required: [accessToken, tokenType, expiresIn, profile]
+      properties:
+        accessToken:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        expiresIn:
+          type: integer
+          example: 3600
+        profile:
+          type: string
+          enum: [ADMIN, MEMBER, VIEWER]
+
+    PasswordRecoveryRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+
+    PasswordResetRequest:
+      type: object
+      required: [token, newPassword]
+      properties:
+        token:
+          type: string
+        newPassword:
+          type: string
+          minLength: 8
+
+    CreateMemberRequest:
+      type: object
+      required: [fullName, registration, email, roleInTeam, course]
+      properties:
+        fullName:
+          type: string
+        registration:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        roleInTeam:
+          type: string
+        course:
+          type: string
+
+    UpdateMemberRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        roleInTeam:
+          type: string
+        course:
+          type: string
+
+    MemberResponse:
+      type: object
+      required: [id, fullName, registration, email, roleInTeam, course, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+        registration:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        roleInTeam:
+          type: string
+        course:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE]
+
+    MemberListResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberResponse'
+        total:
+          type: integer
+
+    CreateTournamentRequest:
+      type: object
+      required: [name, eventDate, location, category]
+      properties:
+        name:
+          type: string
+        eventDate:
+          type: string
+          format: date
+        location:
+          type: string
+        category:
+          type: string
+        resultSummary:
+          type: string
+
+    UpdateTournamentRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        eventDate:
+          type: string
+          format: date
+        location:
+          type: string
+        category:
+          type: string
+        resultSummary:
+          type: string
+
+    TournamentResponse:
+      type: object
+      required: [id, name, eventDate, location, category, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        eventDate:
+          type: string
+          format: date
+        location:
+          type: string
+        category:
+          type: string
+        resultSummary:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE]
+
+    TournamentListResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TournamentResponse'
+        total:
+          type: integer
+
+    CreateParticipationRequest:
+      type: object
+      required: [memberId, eventRole]
+      properties:
+        memberId:
+          type: string
+          format: uuid
+        eventRole:
+          type: string
+
+    ParticipationResponse:
+      type: object
+      required: [id, tournamentId, memberId, eventRole, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tournamentId:
+          type: string
+          format: uuid
+        memberId:
+          type: string
+          format: uuid
+        eventRole:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    ParticipationListResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParticipationResponse'
+        total:
+          type: integer

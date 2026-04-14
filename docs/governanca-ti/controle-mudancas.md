@@ -17,5 +17,13 @@
 - CR-012: Prototipo MVP visual criado em `prototipo/` (HTML, CSS, JavaScript) com tokens de design, animacoes e estados de status.
 - CR-013: Checklist de implementacao frontend criado a partir do prototipo, sem codificacao final.
 
+## 2026-04-14
+- CR-014: Entregues artefatos da Etapa 1 (contratos e dados) em `docs/contratos-dados/`.
+- CR-015: Entregues artefatos da Etapa 2 (seguranca e observabilidade) em `docs/seguranca-observabilidade/`.
+- CR-016: Entregues artefatos da Etapa 3 (gestao de membros) em `docs/gestao-membros/`.
+- CR-017: Entregues artefatos da Etapa 4 (torneios e relatorios) em `docs/torneios-relatorios/`.
+- CR-018: Entregues artefatos da Etapa 5 (integracao e operacao) em `docs/integracao-operacao/`.
+- CR-019: Diretriz formalizada de operacao local-only para o MVP, sem integracao externa real.
+
 ## Politica
 - Toda mudanca deve informar: motivacao, impacto por camada, referencia de requisito/task e evidencia.
