@@ -27,6 +27,7 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - Fase: especificacao, planejamento e inicio de implementacao frontend local.
 - Implementacao: iniciada no frontend (prototipo funcional em `prototipo/` e aplicacao React em `frontend/`).
 - Backend e banco definitivo: nao iniciados.
+- Regra funcional ativa no frontend: campeonato por ADMIN, modalidade obrigatoria e participacao condicionada a equipe com capitao.
 - Etapas documentais 1-5: concluidas e registradas em `docs/`.
 - Operacao MVP: restrita a stack local.
 
@@ -42,6 +43,7 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - `docs/governanca-ti/glossario-projeto.md`
 - `prototipo/*`
 - `frontend/*`
+- `frontend/src/App.jsx`
 - `docs/contratos-dados/*`
 - `docs/seguranca-observabilidade/*`
 - `docs/gestao-membros/*`

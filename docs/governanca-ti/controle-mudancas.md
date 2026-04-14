@@ -34,6 +34,12 @@
 - CR-021: Prototipo funcional atualizado com textos em PT-BR acentuados e navegacao padronizada para "Membros".
 - CR-022: Publicados contratos formais para backend futuro (contrato vinculante, DTO e politica Flyway) em `docs/contratos-dados/`.
 - CR-023: Revisao dos registros de governanca para refletir estado real do projeto com frontend iniciado e backend pendente.
+- CR-024: Frontend React ajustado para permitir criacao de campeonatos por ADMIN com modalidade obrigatoria.
+- CR-025: Frontend React ajustado para exigir equipe no vinculo de participacao em campeonato e validar compatibilidade entre categoria de equipe e modalidade.
+- CR-026: Gestao de membros evoluida com cadastro de equipe, definicao de capitao unico, configuracao de robo/categoria e composicao de participantes por equipe.
+- CR-027: Registros de governanca atualizados para refletir as novas regras funcionais de equipe/capitao/campeonato.
+- CR-028: Aba de torneios ajustada para permitir cadastro de torneio com uma ou mais modalidades no frontend React.
+- CR-029: Permissoes de sessao MEMBER ajustadas para permitir inscricao em campeonato e gestao de membros apenas ao capitao da equipe correspondente.
 
 ## Politica
 - Toda mudanca deve informar: motivacao, impacto por camada, referencia de requisito/task e evidencia.

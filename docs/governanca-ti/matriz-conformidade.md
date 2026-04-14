@@ -18,6 +18,10 @@
 - C009: Terminologia padronizada por glossario oficial.
 - C010: Fase PLAN centralizada em pasta dedicada `plans/`.
 - C011: DPs criticos para prototipacao funcional resolvidos.
+- C012: Criacao de campeonato restrita a perfil ADMIN com uma ou mais modalidades obrigatorias.
+- C013: Participacao em campeonato condicionada a vinculo de equipe com capitao definido.
+- C014: Catalogo de modalidades de robo fechado e padronizado na interface do MVP.
+- C015: Inscricao de robo em campeonato por perfil MEMBER restrita ao capitao da equipe correspondente.
 
 ## Estado atual
 - C001: Conforme.
@@ -31,4 +35,8 @@
 - C009: Conforme com `glossario-projeto.md`.
 - C010: Conforme com PLANs canônicos em `plans/`.
 - C011: Conforme (DP-005, DP-006 e DP-007 resolvidos em governanca).
+- C012: Conforme no frontend React com controle de permissao e selecao multipla de modalidades na aba de torneios.
+- C013: Conforme no frontend React com validacao de equipe/capitao/categoria antes do vinculo em campeonato.
+- C014: Conforme no frontend React com opcoes restritas a Combate Antweight, Combate Beetleweight, Sumo Auto 500G e Sumo RC 500g.
+- C015: Conforme no frontend React com escopo de gestao e inscricao limitado ao capitao da equipe correspondente.
 

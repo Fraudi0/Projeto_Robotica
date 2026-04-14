@@ -48,6 +48,11 @@ Padronizar linguagem e reduzir ambiguidade entre negocio, produto e tecnologia.
 ## Termos de dominio
 - Membro: integrante da equipe de robotica com cadastro institucional.
 - Torneio: evento competitivo registrado com data, local, categoria e resultado.
+- Campeonato: entidade operacional equivalente ao torneio cadastrado na aba de torneios.
+- Modalidade: tipo de disputa do campeonato (ex.: Linha, Resgate, Sumo, Seguidor, Prototipo).
+- Equipe: agrupamento de membros aptos a competir em campeonato.
+- Capitao: membro responsavel por configurar dados da equipe (robo, categoria e participantes).
+- Robo: identificacao do robo utilizado pela equipe na modalidade definida.
 - Participacao: vinculo entre membro e torneio com papel no evento.
 - Relatorio inicial: listagem operacional basica prevista na primeira entrega.
 - Integracao simplificada: interface minima para interoperabilidade sem acoplamento forte na fase 1.

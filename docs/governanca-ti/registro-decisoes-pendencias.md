@@ -25,6 +25,21 @@
 	- Prototipo funcional em `prototipo/` para validacao de fluxo e UX.
 	- Aplicacao React em `frontend/` para evolucao incremental e futura integracao com backend.
 	- Enquanto o backend nao estiver ativo, a camada React permanece com mocks locais controlados.
+- D010: Criacao de campeonatos na aba de torneios permitida somente para perfil ADMIN.
+	- Cadastro de campeonato deve exigir uma ou mais modalidades e data do evento.
+- D011: Participacao de membro em campeonato exige vinculo obrigatorio a uma equipe.
+	- Membro sem equipe nao pode ser vinculado a campeonato.
+	- Categoria da equipe deve ser compativel com a modalidade do campeonato.
+- D012: Cada equipe deve possuir exatamente um capitao.
+	- Capitao pode definir nome do robo e categoria da equipe.
+	- Capitao pode adicionar membros participantes da equipe, respeitando politicas de status e vinculo unico.
+- D013: Cada equipe pode cadastrar varios robos em categorias distintas.
+	- Participacao em campeonato exige ao menos um robo da equipe com categoria compativel com ao menos uma modalidade do campeonato.
+	- Modalidades autorizadas no MVP: Combate Antweight, Combate Beetleweight, Sumo Auto 500G e Sumo RC 500g.
+- D014: Na sessao de membro, apenas o capitao da equipe correspondente pode inscrever robo em campeonato.
+	- Perfil MEMBER sem papel de capitao nao pode inscrever equipe/robo em campeonato.
+	- Perfil MEMBER com papel de capitao pode gerenciar somente membros da propria equipe.
+	- Regra de vinculo unico mantida: cada membro pode participar de apenas uma equipe.
 
 ## Pendencias abertas
 - Nenhuma pendencia critica aberta para inicio da implementacao de backend local.

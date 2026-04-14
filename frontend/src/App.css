@@ -212,6 +212,39 @@ ul {
   background: var(--danger-soft);
 }
 
+.hint-box {
+  margin: 0;
+  border-left: 4px solid var(--brand);
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: #183b7b;
+}
+
+.modalities-box {
+  margin: 0;
+  border: 1px solid #bfd1f5;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.modalities-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.checkbox-inline input {
+  min-height: auto;
+}
+
 @media (max-width: 760px) {
   .topbar {
     flex-direction: column;

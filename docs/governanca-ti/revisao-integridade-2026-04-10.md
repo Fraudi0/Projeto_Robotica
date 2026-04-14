@@ -33,4 +33,5 @@
 - A aptidao registrada nesta revisao foi convertida em execucao real do frontend local.
 - Evidencias de execucao: `prototipo/` (fluxo funcional visual) e `frontend/` (aplicacao React em evolucao).
 - Permanecem pendentes a implementacao do backend Spring Boot e do banco PostgreSQL definitivo.
+- Regras de torneio/equipe consolidadas no frontend: campeonato por ADMIN, equipe obrigatoria para participacao, capitao unico por equipe e configuracao de robo/categoria/participantes.
 
