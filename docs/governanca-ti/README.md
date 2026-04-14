@@ -9,6 +9,11 @@
 ## Objetivo
 Concentrar registros formais de governanca, rastreabilidade e compliance do ciclo Spec Kit.
 
+## Situacao atual do projeto
+- Frontend local iniciado (prototipo funcional em `prototipo/` e app React em `frontend/`).
+- Backend e banco definitivo ainda pendentes de implementacao.
+- Operacao MVP permanece restrita a stack local.
+
 ## Artefatos
 - `registro-rastreabilidade.md`
 - `registro-decisoes-pendencias.md`

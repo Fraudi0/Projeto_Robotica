@@ -21,13 +21,13 @@
 
 ## Estado atual
 - C001: Conforme.
-- C002: Conforme (sem implementacao iniciada).
+- C002: Conforme (implementacao frontend iniciada com aderencia aos artefatos de TASK e governanca).
 - C003: Conforme (artefatos OpenAPI/DTO e dicionario de dados publicados em `docs/contratos-dados/`).
 - C004: Definido em governanca.
-- C005: Definido em governanca.
+- C005: Parcialmente conforme (validacoes aplicadas no frontend local; validacoes de backend pendentes).
 - C006: Definido em governanca.
 - C007: Conforme na documentacao de SPECs.
-- C008: Conforme com registro em `registro-rastreabilidade.md`.
+- C008: Conforme com registro em `registro-rastreabilidade.md` e evidencias em `prototipo/` e `frontend/`.
 - C009: Conforme com `glossario-projeto.md`.
 - C010: Conforme com PLANs canônicos em `plans/`.
 - C011: Conforme (DP-005, DP-006 e DP-007 resolvidos em governanca).

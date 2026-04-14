@@ -24,9 +24,9 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - T018..T022 -> SPEC 006 -> PLAN `plans/006-plan-integracao-e-operacao.md` -> S006-T001..S006-T005.
 
 ## Status
-- Fase: especificacao e planejamento.
-- Implementacao: nao iniciada.
-- Prototipo visual: criado como artefato de suporte pre-implementacao em `prototipo/`.
+- Fase: especificacao, planejamento e inicio de implementacao frontend local.
+- Implementacao: iniciada no frontend (prototipo funcional em `prototipo/` e aplicacao React em `frontend/`).
+- Backend e banco definitivo: nao iniciados.
 - Etapas documentais 1-5: concluidas e registradas em `docs/`.
 - Operacao MVP: restrita a stack local.
 
@@ -41,6 +41,7 @@ Requisito -> SPEC -> PLAN -> TASK -> Codigo
 - `plans/*`
 - `docs/governanca-ti/glossario-projeto.md`
 - `prototipo/*`
+- `frontend/*`
 - `docs/contratos-dados/*`
 - `docs/seguranca-observabilidade/*`
 - `docs/gestao-membros/*`

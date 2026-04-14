@@ -21,9 +21,13 @@
 - D008: Execucao do projeto restrita a stack local durante a fase MVP.
 	- Frontend, backend e PostgreSQL devem operar localmente ate liberacao formal.
 	- Ambientes externos e integracoes reais permanecem fora desta fase.
+- D009: Frontend do MVP iniciado em duas trilhas locais complementares.
+	- Prototipo funcional em `prototipo/` para validacao de fluxo e UX.
+	- Aplicacao React em `frontend/` para evolucao incremental e futura integracao com backend.
+	- Enquanto o backend nao estiver ativo, a camada React permanece com mocks locais controlados.
 
 ## Pendencias abertas
-- Nenhuma pendencia critica aberta para inicio de prototipacao funcional.
+- Nenhuma pendencia critica aberta para inicio da implementacao de backend local.
 
 ## Pendencias de evolucao (nao bloqueantes)
 - E001: Revisar TTL de cache apos medicao de carga em ambiente de homologacao.

@@ -30,6 +30,10 @@
 - CR-017: Entregues artefatos da Etapa 4 (torneios e relatorios) em `docs/torneios-relatorios/`.
 - CR-018: Entregues artefatos da Etapa 5 (integracao e operacao) em `docs/integracao-operacao/`.
 - CR-019: Diretriz formalizada de operacao local-only para o MVP, sem integracao externa real.
+- CR-020: Frontend React iniciado em `frontend/` para evolucao da implementacao MVP em paralelo ao prototipo.
+- CR-021: Prototipo funcional atualizado com textos em PT-BR acentuados e navegacao padronizada para "Membros".
+- CR-022: Publicados contratos formais para backend futuro (contrato vinculante, DTO e politica Flyway) em `docs/contratos-dados/`.
+- CR-023: Revisao dos registros de governanca para refletir estado real do projeto com frontend iniciado e backend pendente.
 
 ## Politica
 - Toda mudanca deve informar: motivacao, impacto por camada, referencia de requisito/task e evidencia.

@@ -8,16 +8,18 @@
 
 ## Status atual
 
-**Fase: MVP (documentacao e prototipo funcional visual).**
+**Fase: MVP (documentacao, frontend inicial e prototipo funcional visual).**
 
 Este repositorio esta em fase de **MVP**, com foco em:
 
 - consolidacao de requisitos e governanca;
 - decomposicao completa em SPECs, PLANs e TASKs;
 - prototipo de interface (HTML/CSS/JS) para validacao de UX e fluxo;
+- frontend React local iniciado para evolucao incremental sem dependencia de backend;
 - preparacao da implementacao oficial por etapas controladas.
 
-No momento, a implementacao de codigo de produto (frontend/backend/banco definitivo) ainda **nao foi iniciada**.
+No momento, a implementacao de codigo ja foi iniciada no frontend (`prototipo/` e `frontend/`).
+Backend Spring Boot e banco de dados definitivo ainda nao foram iniciados.
 
 ## Diretriz operacional atual
 
@@ -103,19 +105,20 @@ O escopo consolidado do MVP foi quebrado em 6 modulos de especificacao:
 - 6 SPECs definidas;
 - 6 PLANs definidos;
 - 6 TASK files definidos com vinculacao matricial;
-- prototipo visual MVP pronto como artefato de apoio.
+- prototipo visual MVP pronto como artefato de apoio;
+- frontend React local iniciado com fluxos MVP (autenticacao local, perfis e operacoes principais).
 
 ### Em preparacao imediata
 
-- abertura da implementacao a partir da fase de contratos (OpenAPI/DTO) e modelo de dados;
-- formalizacao dos scripts SQL de criacao e rollback;
-- inicio das entregas da trilha de seguranca e observabilidade.
+- inicio do backend Spring Boot aderente aos contratos OpenAPI/DTO e politica Flyway;
+- integracao do frontend React com API local substituindo mocks atuais;
+- execucao tecnica da trilha de seguranca e observabilidade no backend.
 
 ### Nao iniciado
 
-- implementacao do produto final nas camadas de frontend, backend e banco definitivo;
-- execucao dos testes de regressao de fluxos criticos;
-- runbook operacional final de rollout/rollback da release.
+- implementacao do produto final nas camadas de backend e banco definitivo;
+- execucao end-to-end com integracao frontend + backend + PostgreSQL local;
+- runbook operacional final de rollout/rollback da release com validacao de regressao.
 
 ## Estrutura principal do repositorio
 
@@ -138,12 +141,11 @@ O escopo consolidado do MVP foi quebrado em 6 modulos de especificacao:
 
 ## Roadmap de curto prazo
 
-1. Executar modulo 002 (contratos e dados) com evidencias de consistencia.
-2. Executar modulo 003 (seguranca e observabilidade).
-3. Executar modulo 004 (gestao de membros).
-4. Executar modulo 005 (torneios e relatorios iniciais).
-5. Executar modulo 006 (integracao simplificada e operacao).
-6. Consolidar criterios de aceite e iniciar ciclo de validacao de regressao.
+1. Iniciar o backend local (Spring Boot) com base em `docs/contratos-dados/` e Flyway.
+2. Conectar o frontend React local aos endpoints reais do backend.
+3. Aplicar trilha tecnica de seguranca e observabilidade em runtime.
+4. Consolidar os modulos de gestao de membros, torneios e relatorios com persistencia real.
+5. Executar validacao de regressao e fechar runbook operacional do MVP local.
 
 ## Referencias internas recomendadas
 

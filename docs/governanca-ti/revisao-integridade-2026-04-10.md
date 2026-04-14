@@ -29,3 +29,8 @@
 ## Conclusao operacional
 - Projeto apto para iniciar execucao da fase tecnica por task e prototipacao funcional, respeitando os gates de governanca.
 
+## Adendo de evolucao (2026-04-14)
+- A aptidao registrada nesta revisao foi convertida em execucao real do frontend local.
+- Evidencias de execucao: `prototipo/` (fluxo funcional visual) e `frontend/` (aplicacao React em evolucao).
+- Permanecem pendentes a implementacao do backend Spring Boot e do banco PostgreSQL definitivo.
+
